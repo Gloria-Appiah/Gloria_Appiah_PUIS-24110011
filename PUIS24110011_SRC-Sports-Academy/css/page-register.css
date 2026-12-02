@@ -1,0 +1,49 @@
+
+    .register-layout {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 3rem;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .register-layout { grid-template-columns: 1fr; }
+    }
+    .register-sidebar .card { margin-bottom: 1.25rem; }
+    .register-sidebar .card .card-body h4 { margin-bottom: 0.5rem; }
+    .step-list { counter-reset: steps; }
+    .step-item {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: 0.85rem 0; border-bottom: 1px solid var(--clr-border);
+    }
+    .step-item:last-child { border-bottom: none; }
+    .step-num {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--clr-gold); color: var(--clr-bg);
+      font-family: var(--ff-display); font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-text { font-size: 0.88rem; }
+    .sports-checkbox-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;
+    }
+    .sport-check-item {
+      display: flex; align-items: center; gap: 0.6rem;
+      background: var(--clr-surface); border: 1px solid var(--clr-border);
+      border-radius: var(--radius-sm); padding: 0.6rem 0.85rem;
+      cursor: pointer; transition: var(--transition); font-size: 0.88rem;
+    }
+    .sport-check-item:has(input:checked) {
+      border-color: var(--clr-gold); background: rgba(240,180,41,0.08);
+    }
+    .sport-check-item input { accent-color: var(--clr-gold); }
+    .strength-bar {
+      height: 5px; border-radius: 100px;
+      background: var(--clr-border); margin-top: 0.4rem; overflow: hidden;
+    }
+    .strength-fill {
+      height: 100%; border-radius: 100px; width: 0;
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+    .strength-label { font-size: 0.75rem; color: var(--clr-muted); margin-top: 0.25rem; }
+  

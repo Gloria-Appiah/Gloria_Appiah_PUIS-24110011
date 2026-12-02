@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Testing and evaluation report for SRC Sports Academy, including Chromium spot checks and remaining manual validation."/>
+  <title>Testing &amp; Evaluation — SRC Sports Academy</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏆</text></svg>"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/page-test-report.css"/>
+</head>
+<body>
+  <div id="nav-placeholder"></div>
+  <main id="main-content">
+  
+    <section class="page-hero" aria-labelledby="report-title">
+      <div class="container">
+        <span class="badge">Assessment Document</span>
+        <h1 id="report-title">Testing &amp; <span class="text-gold">Evaluation Report</span></h1>
+        <p>SRC Sports Academy Web Platform — test preparation and evaluation.</p>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container u-style-8e1a99f49e">
+        <section class="report-section" aria-labelledby="evidence-heading">
+          <span class="badge">Testing status</span>
+          <h2 id="evidence-heading">Validation &amp; Browser Evidence</h2>
+          <p>Verification is partial. Chromium spot checks found no horizontal overflow on all ten HTML pages at 1024 × 768 and 390 × 844, and selected interactions were exercised. An Edge homepage screenshot was captured at 1024 × 768. W3C validation, full assistive-technology testing, and full cross-browser testing remain pending.</p>
+
+          <div class="report-card">
+            <h3>Manual test checklist</h3>
+            <div class="table-wrap">
+              <table>
+                <caption class="hidden">Website testing checklist and current evidence status</caption>
+                <thead>
+                  <tr><th scope="col">Test</th><th scope="col">Scope</th><th scope="col">Status</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>W3C HTML Validator</td><td>All 10 HTML files</td><td class="status-warn">Not yet run</td></tr>
+                  <tr><td>W3C CSS Validator</td><td>css/style.css and css/page-*.css</td><td class="status-warn">Not yet run</td></tr>
+                  <tr><td>Screen reader and keyboard</td><td>Label/landmark scan; skip link, navigation, forms, tabs, forum; manual screen reader</td><td class="status-warn">No structural issues found in scan; menu keyboard spot-check passed. Full screen-reader test pending.</td></tr>
+                  <tr><td>Responsive layout</td><td>All 10 HTML pages at 1024 × 768 and 390 × 844</td><td class="status-warn">Chromium spot-check: no horizontal overflow; Edge homepage screenshot captured at 1024 × 768.</td></tr>
+                  <tr><td>Cross-browser</td><td>Google Chrome, Mozilla Firefox and Microsoft Edge</td><td class="status-warn">Chromium interactions checked; Edge screenshot only; Firefox test pending (browser unavailable).</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h4>Capture evidence after testing</h4>
+            <p>Current evidence: <a href="../responsive-edge-1024.png">Microsoft Edge homepage screenshot at 1024 × 768</a>. It records the desktop rendering, not a complete Edge interaction or compatibility test. Still capture validator, screen-reader, Firefox, and mobile evidence. No before-and-after screenshots were captured before the corrections.</p>
+            <p><a href="../SRC_Sports_Academy_Documentation.docx" download>Download the project documentation and evaluation report (.docx)</a></p>
+          </div>
+        </section>
+
+        <section class="report-section" aria-labelledby="checks-heading">
+          <span class="badge">Functional checks</span>
+          <h2 id="checks-heading">What to Verify</h2>
+          <div class="report-card">
+            <ul>
+              <li>Passed spot checks: all ten pages have no horizontal overflow at the two tested viewport sizes; local links, external stylesheets, and no-inline-CSS requirements were checked. A DOM accessibility smoke scan found no unlabeled controls or links, untitled frames, missing image alt attributes, duplicate IDs, or missing main landmarks.</li>
+              <li>Passed spot checks: site search, blog keyword/category filters and pagination, event filters and tabs, and mobile-menu keyboard open/Escape behavior.</li>
+              <li>Passed spot checks: booking summary and email draft, contact validation and email draft, CAPTCHA refresh, registration/newsletter backend warnings, and forum save/reload. Forum data is local to the browser.</li>
+              <li>Pending: full screen-reader testing, Firefox checks, W3C validation, and mobile/validator screenshots. Edge evidence is a desktop screenshot only. The background VP9 WebM could not be decoded by the test Chromium, so autoplay needs verification with the target browsers or a compatible video source.</li>
+              <li>The visit counter is local to the browser, not global analytics. Registration/newsletter have no backend; booking/contact drafts must be sent manually. A real X feed needs the verified academy account URL.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="report-section" aria-labelledby="evaluation-heading">
+          <span class="badge">Written report · under 500 words</span>
+          <h2 id="evaluation-heading">Evaluation</h2>
+          <div class="report-card">
+            <p>The test set is suitable because it combines standards checks, assistive-technology review, responsive measurements, and real interactions. Chromium spot checks found no horizontal overflow on ten pages at 1024 × 768 and 390 × 844, and selected forms, filters, and navigation were exercised. W3C validation, screen-reader testing, and Firefox/Edge testing remain pending; these spot checks do not prove full conformance.</p>
+
+            <h4>Role of W3C</h4>
+            <p>The World Wide Web Consortium (W3C) develops open web standards such as HTML and CSS and publishes accessibility guidance through WCAG. Its validators help developers identify standards errors and improve interoperability; they are useful quality checks, not a guarantee of accessibility or security.</p>
+
+            <h4>Development tools</h4>
+            <p>Visual Studio Code is suitable for editing this multi-page project because it provides syntax highlighting, navigation, and extensions; its quality still depends on developer review. Browser developer tools help inspect layout, console errors, and responsive breakpoints, but one browser's tools cannot replace testing in Firefox and Edge.</p>
+
+            <h4>Web services</h4>
+            <p>Google Fonts supplies typefaces, with local fallbacks if it is unavailable. The jQuery CDN supplies the library required by on-page filtering. YouTube search links lead visitors to sports coverage without local hosting, but require internet access and may expose visitors to third-party tracking.</p>
+
+            <h4>Outstanding issues and recommendations</h4>
+            <p>Registration and newsletter signup need a secure backend and mailing-list provider; booking/contact drafts require the visitor to send them. CAPTCHA is client-side only. A real X timeline needs the academy's verified account URL. Confirm contact/social details and video playback; the bundled VP9 WebM was unsupported by the test Chromium. Future work should add secure storage, server-side validation, privacy/consent documentation, and approved analytics.</p>
+            <div class="eval-word-count">
+              <span>Report length:</span>
+              <span>273 words (maximum 500).</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  
+  </main>
+  <div id="footer-placeholder"></div>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
+  <script src="../js/layout.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>
